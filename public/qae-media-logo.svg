@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="QAE Media">
+  <rect width="200" height="200" fill="#FFFFFF" />
+  <rect x="12" y="12" width="176" height="176" fill="#FAF8FA" stroke="#F52679" stroke-width="1.8" />
+
+  <!-- Monogram back pink offset layer -->
+  <g fill="none" stroke="#F52679" stroke-width="4.2" stroke-linecap="butt" stroke-linejoin="round" transform="translate(4.8, 0)">
+    <ellipse cx="56" cy="99" rx="28" ry="33" />
+    <path d="M 92 73 C 96 67 104 66 119 66 L 119 131 L 106 131 C 88 131 82 119 82 104 C 82 94 87 86 96 84" />
+    <path d="M 119 66 L 130 66 C 151 66 159 75 159 86 C 159 95 150 100 133 105 L 119 109" />
+    <line x1="84" y1="108" x2="122" y2="108" />
+  </g>
+
+  <!-- Monogram middle lime offset layer -->
+  <g fill="none" stroke="#D8EE5B" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="translate(2.5, 0)">
+    <ellipse cx="56" cy="99" rx="28" ry="33" />
+    <path d="M 92 73 C 96 67 104 66 119 66 L 119 131 L 106 131 C 88 131 82 119 82 104 C 82 94 87 86 96 84" />
+    <path d="M 119 66 L 130 66 C 151 66 159 75 159 86 C 159 95 150 100 133 105 L 119 109" />
+    <line x1="84" y1="108" x2="122" y2="108" />
+  </g>
+
+  <!-- Monogram front deep navy layer -->
+  <g fill="none" stroke="#0B3F63" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="round">
+    <ellipse cx="56" cy="99" rx="28" ry="33" />
+    <path d="M 92 73 C 96 67 104 66 119 66 L 119 131 L 106 131 C 88 131 82 119 82 104 C 82 94 87 86 96 84" />
+    <path d="M 119 66 L 130 66 C 151 66 159 75 159 86 C 159 95 150 100 133 105 L 119 109" />
+    <line x1="84" y1="108" x2="122" y2="108" />
+  </g>
+
+  <!-- Crisp inner white highlight lines on Q -->
+  <path d="M 35 80 C 31 87 29 94 29 102" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.9" />
+  <path d="M 48 68 C 51 67 54 67 57 67" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Lower Q arch bridge with lime ribbon -->
+  <path d="M 55 132 C 62 103 91 102 98 130" fill="none" stroke="#0B3F63" stroke-width="8.5" stroke-linecap="butt" />
+  <path d="M 57 131 C 64 106 90 105 96 129" fill="none" stroke="#D8EE5B" stroke-width="3.2" stroke-linecap="butt" />
+  <path d="M 58 131 C 64 109 89 108 95 129" fill="none" stroke="#0B3F63" stroke-width="0.9" stroke-linecap="butt" />
+
+  <!-- Lower E sweeping bowl with lime ribbon -->
+  <path d="M 122 106 C 122 136 168 136 170 103" fill="none" stroke="#0B3F63" stroke-width="9" stroke-linecap="butt" />
+  <path d="M 124 107 C 124 132 165 132 168 104" fill="none" stroke="#D8EE5B" stroke-width="3.4" stroke-linecap="butt" />
+  <path d="M 126 107 C 126 129 163 129 166 105" fill="none" stroke="#0B3F63" stroke-width="0.9" stroke-linecap="butt" />
+
+  <!-- "Media." wordmark -->
+  <text
+    x="175"
+    y="153"
+    text-anchor="end"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="11.5"
+    font-weight="700"
+    letter-spacing="0.2"
+    fill="#F52679"
+    stroke="#0B3F63"
+    stroke-width="0.7"
+    paint-order="stroke fill"
+  >Media<tspan fill="#0B3F63" stroke="none">.</tspan></text>
+</svg>

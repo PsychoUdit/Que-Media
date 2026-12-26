@@ -17,10 +17,10 @@ interface SavedBrief {
 }
 
 const SCOPE_OPTIONS = [
-  'Brand Film',
-  'Photography',
-  'Brand Identity',
-  'Social System',
+  'Influencer Partnerships',
+  'Social Amplification',
+  'The Content Lab',
+  'Talent Management',
 ];
 
 const TIMELINE_OPTIONS = [
@@ -30,13 +30,13 @@ const TIMELINE_OPTIONS = [
   'Exploratory / Flexible',
 ];
 
-const STORAGE_KEY = 'monolith_last_brief';
+const STORAGE_KEY = 'qae_last_brief';
 
 export function ContactPage({ preselectedScope }: ContactPageProps) {
   const [selectedScopes, setSelectedScopes] = useState<string[]>(() =>
     preselectedScope && SCOPE_OPTIONS.includes(preselectedScope)
       ? [preselectedScope]
-      : ['Brand Film']
+      : ['Influencer Partnerships']
   );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -126,10 +126,10 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
                   Direct Enquiries
                 </span>
                 <a
-                  href="mailto:studio@monolith.example"
+                  href="mailto:studio@qaemedia.example"
                   className="font-title text-title-lg text-light-on-surface hover:text-light-secondary transition-colors duration-150"
                 >
-                  studio@monolith.example
+                  studio@qaemedia.example
                 </a>
               </div>
 

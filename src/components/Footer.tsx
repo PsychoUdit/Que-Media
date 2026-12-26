@@ -15,13 +15,18 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-light-surface border-t border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-3.5">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="text-left font-title text-title-md tracking-[0.06em] text-light-on-surface hover:text-light-secondary transition-colors duration-150 cursor-pointer"
+            aria-label="QAE Media — Home"
+            className="inline-flex items-center shrink-0 hover:opacity-85 transition-opacity duration-150 cursor-pointer"
           >
-            Monolith Studio
+            <img
+              src="/qae-media-logo.svg"
+              alt="QAE Media"
+              className="h-12 w-12 object-contain shrink-0"
+            />
           </button>
           <span className="font-label text-label-sm text-light-on-surface-variant">
             London · Lisbon · Worldwide
@@ -46,7 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="flex items-center gap-4">
           <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-            © 2026 Monolith
+            © 2026 QAE Media
           </span>
         </div>
       </div>

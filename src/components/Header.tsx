@@ -27,16 +27,21 @@ export function Header({ route, onNavigate }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Brand Icon */}
         <a
           href="#/"
           onClick={(e) => {
             e.preventDefault();
             handleNav({ page: 'home' });
           }}
-          className="font-display text-2xl font-medium tracking-[0.12em] text-light-on-surface hover:text-light-secondary transition-colors duration-150 whitespace-nowrap shrink-0"
+          aria-label="QAE Media — Home"
+          className="inline-flex items-center shrink-0 hover:opacity-85 transition-opacity duration-150"
         >
-          MONOLITH
+          <img
+            src="/qae-media-logo.svg"
+            alt="QAE Media"
+            className="h-14 w-14 object-contain shrink-0"
+          />
         </a>
 
         {/* Zone 2: 4 concise single-line nav links */}

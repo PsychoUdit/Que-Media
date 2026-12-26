@@ -93,7 +93,7 @@ export function ShowreelModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Monolith Showreel 2026"
+      aria-label="QAE Media Showreel 2026"
       className="fixed inset-0 z-50 bg-light-primary-container/95 flex items-center justify-center p-4 md:p-8 animate-fade-in"
       onClick={onClose}
     >
@@ -105,7 +105,7 @@ export function ShowreelModal({
         <div className="flex items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
           <div className="flex items-center gap-3 min-w-0">
             <span className="font-mono text-xs text-light-secondary tabular-nums whitespace-nowrap">
-              Monolith Showreel 2026
+              QAE Media Showreel 2026
             </span>
             <span aria-hidden="true" className="text-light-outline-variant">
               /

@@ -80,7 +80,7 @@ export function HomePage({ onNavigate, onOpenShowreel }: HomePageProps) {
           <StudioImage
             src={STUDIO_IMAGES.heroShowreel}
             alt="Director and cinematographer framing a 35mm cinema camera inside a sunlit concrete gallery"
-            label="Monolith Showreel 2026"
+            label="QAE Media Showreel 2026"
             className="w-full h-full object-cover group-hover:scale-[1.015] transition-transform duration-500"
           />
           <div className="absolute inset-x-0 bottom-0 bg-light-primary-container/92 text-light-on-primary-container px-5 md:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 border-t border-white/15">

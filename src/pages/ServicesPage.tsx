@@ -13,7 +13,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 flex flex-col gap-4">
             <span className="font-label text-label-sm text-light-secondary">
-              Capabilities &amp; Scope
+              Our Services
             </span>
             <h1 className="font-display text-display-xl text-light-on-surface text-balance">
               Production built around culture, craft, and longevity.
@@ -21,7 +21,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
           <div className="lg:col-span-4">
             <p className="font-body text-body-lg text-light-on-surface-variant">
-              We partner with brands as a full-spectrum production and identity house—from first treatment to final master.
+              From influencer partnerships and social amplification to The Content Lab and talent management—built with depth over scale.
             </p>
           </div>
         </div>
@@ -44,7 +44,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </h2>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col gap-5">
+              <div className="lg:col-span-4 flex flex-col gap-5">
                 <p className="font-body text-body-lg text-light-on-surface-variant">
                   {service.description}
                 </p>
@@ -60,13 +60,15 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </button>
               </div>
 
-              <div className="lg:col-span-3 flex flex-col gap-2.5">
+              <div className="lg:col-span-4 flex flex-col gap-3">
                 <span className="font-label text-label-sm text-light-on-surface">
-                  Deliverables
+                  Capabilities
                 </span>
-                <ul className="font-body text-body-md text-light-on-surface-variant flex flex-col gap-1.5">
+                <ul className="font-body text-body-md text-light-on-surface-variant grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-2 border-t border-light-outline-variant pt-3">
                   {service.deliverables.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item} className="leading-snug">
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
