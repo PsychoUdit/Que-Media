@@ -1,9 +1,16 @@
-import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Play, PlayCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Maximize2,
+  Pause,
+  Play,
+  PlayCircle,
+} from 'lucide-react';
 import {
   PROJECTS,
   SERVICES,
-  STUDIO_IMAGES,
+  SHOWREEL_CHAPTERS,
   type ProjectCategory,
   type RoutePath,
 } from '../data/studio';
@@ -21,8 +28,52 @@ const FILTER_OPTIONS: { label: string; value: 'all' | ProjectCategory }[] = [
   { label: 'Identity', value: 'identity' },
 ];
 
+const HERO_CHAPTER_MS = 4500;
+const TOTAL_REEL_SECONDS = 134;
+
 export function HomePage({ onNavigate, onOpenShowreel }: HomePageProps) {
   const [filter, setFilter] = useState<'all' | ProjectCategory>('all');
+  const [reelStarted, setReelStarted] = useState(false);
+  const [reelPlaying, setReelPlaying] = useState(false);
+  const [chapterIndex, setChapterIndex] = useState(0);
+  const [chapterProgress, setChapterProgress] = useState(0);
+
+  useEffect(() => {
+    if (!reelPlaying) return;
+    const tick = 50;
+    const step = (tick / HERO_CHAPTER_MS) * 100;
+    const timer = window.setInterval(() => {
+      setChapterProgress((prev) => {
+        if (prev + step >= 100) {
+          setChapterIndex((idx) => (idx + 1) % SHOWREEL_CHAPTERS.length);
+          return 0;
+        }
+        return prev + step;
+      });
+    }, tick);
+    return () => window.clearInterval(timer);
+  }, [reelPlaying]);
+
+  const handleHeroFirstHover = () => {
+    if (!reelStarted) {
+      setReelStarted(true);
+      setReelPlaying(true);
+    }
+  };
+
+  const currentChapter = SHOWREEL_CHAPTERS[chapterIndex];
+  const elapsedSeconds = Math.min(
+    TOTAL_REEL_SECONDS,
+    Math.round(
+      ((chapterIndex + chapterProgress / 100) / SHOWREEL_CHAPTERS.length) *
+        TOTAL_REEL_SECONDS
+    )
+  );
+  const elapsedLabel = `${String(Math.floor(elapsedSeconds / 60)).padStart(2, '0')}:${String(
+    elapsedSeconds % 60
+  ).padStart(2, '0')}`;
+  const overallProgress =
+    ((chapterIndex + chapterProgress / 100) / SHOWREEL_CHAPTERS.length) * 100;
 
   const homeProjects = PROJECTS.filter((p) => p.featuredOnHome);
   const visibleProjects =
@@ -75,27 +126,121 @@ export function HomePage({ onNavigate, onOpenShowreel }: HomePageProps) {
           </div>
         </div>
 
-        {/* Cinematic Hero Frame */}
-        <div className="relative w-full aspect-video bg-light-primary-container overflow-hidden border border-light-outline-variant group">
-          <StudioImage
-            src={STUDIO_IMAGES.heroShowreel}
-            alt="Director and cinematographer framing a 35mm cinema camera inside a sunlit concrete gallery"
-            label="QAE Media Showreel 2026"
-            className="w-full h-full object-cover group-hover:scale-[1.015] transition-transform duration-500"
-          />
-          <div className="absolute inset-x-0 bottom-0 bg-light-primary-container/92 text-light-on-primary-container px-5 md:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 border-t border-white/15">
-            <span className="font-mono text-xs tabular-nums text-light-on-primary-container tracking-wide">
-              Reel 2026 · 02:14
-            </span>
-            <button
-              type="button"
-              onClick={() => onOpenShowreel()}
-              aria-label="Play 2026 studio showreel"
-              className="inline-flex items-center gap-2 font-label text-label-sm text-white hover:text-[#FFB4A7] transition-colors duration-150 whitespace-nowrap cursor-pointer"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-              <span>Play Reel</span>
-            </button>
+        {/* Cinematic Hero Frame (starts playing inline on first hover) */}
+        <div
+          onPointerEnter={handleHeroFirstHover}
+          onClick={() => {
+            if (!reelStarted) {
+              setReelStarted(true);
+              setReelPlaying(true);
+            } else {
+              onOpenShowreel(currentChapter.slug);
+            }
+          }}
+          className="relative w-full aspect-video bg-light-primary-container overflow-hidden border border-light-outline-variant cursor-pointer group"
+        >
+          {SHOWREEL_CHAPTERS.map((chapter, idx) => {
+            const active = idx === chapterIndex;
+            const scaleVal =
+              active && reelPlaying
+                ? 1.01 + (chapterProgress / 100) * 0.055
+                : 1.0;
+            return (
+              <div
+                key={chapter.index}
+                aria-hidden={!active}
+                className={`absolute inset-0 transition-opacity duration-700 ${
+                  active ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
+                }`}
+              >
+                <div
+                  className="w-full h-full transition-transform duration-150 ease-linear"
+                  style={{
+                    transform: `scale(${scaleVal})`,
+                  }}
+                >
+                  <StudioImage
+                    src={chapter.image}
+                    alt={chapter.title}
+                    zoomedCrop={chapter.zoomedCrop}
+                    label="QAE Media Showreel 2026"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            );
+          })}
+
+          {/* Bottom Control Bar */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-x-0 bottom-0 z-10 bg-light-primary-container/92 text-light-on-primary-container border-t border-white/15 cursor-default"
+          >
+            {/* Subtle progress track */}
+            <div className="h-[2px] w-full bg-white/15 overflow-hidden">
+              <div
+                className="h-full bg-[#C83E2B] transition-all duration-75"
+                style={{ width: `${reelStarted ? overallProgress : 0}%` }}
+              />
+            </div>
+
+            <div className="px-5 md:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="font-mono text-xs tabular-nums text-light-on-primary-container tracking-wide whitespace-nowrap">
+                  {reelStarted
+                    ? `Reel 2026 · ${elapsedLabel} / 02:14`
+                    : 'Reel 2026 · 02:14'}
+                </span>
+                {reelStarted && (
+                  <>
+                    <span aria-hidden="true" className="hidden sm:inline text-white/30">
+                      ·
+                    </span>
+                    <span className="hidden sm:inline font-label text-label-sm text-white/80 truncate">
+                      {currentChapter.title}
+                    </span>
+                  </>
+                )}
+              </div>
+
+              <div className="flex items-center gap-5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!reelStarted) {
+                      setReelStarted(true);
+                      setReelPlaying(true);
+                    } else {
+                      setReelPlaying((prev) => !prev);
+                    }
+                  }}
+                  aria-label={reelPlaying ? 'Pause reel preview' : 'Play reel preview'}
+                  className="inline-flex items-center gap-2 font-label text-label-sm text-white hover:text-[#FFB4A7] transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                >
+                  {reelPlaying ? (
+                    <>
+                      <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      <span>Pause</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      <span>Play Reel</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenShowreel(currentChapter.slug)}
+                  aria-label="Open showreel fullscreen"
+                  className="inline-flex items-center gap-1.5 font-label text-label-sm text-white/80 hover:text-white transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Expand</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
