@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ShowreelModal } from './components/ShowreelModal';
 import { type RoutePath } from './data/studio';
 import { AboutPage } from './pages/AboutPage';
@@ -78,6 +79,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+      <ScrollProgressBar resetKey={routeToHash(route)} />
       <Header route={route} onNavigate={navigate} />
 
       <main className="flex-1">

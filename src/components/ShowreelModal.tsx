@@ -139,7 +139,7 @@ export function ShowreelModal({
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-5 pt-12 pb-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="flex flex-col gap-0.5">
-                <span className="font-mono text-xs text-[#FFB4A7] tabular-nums">
+                <span className="font-mono text-xs text-[#D8EE5B] tabular-nums">
                   {current.index}. {current.meta}
                 </span>
                 <span className="font-display text-xl md:text-2xl text-white">
@@ -153,7 +153,7 @@ export function ShowreelModal({
                   onClose();
                   onNavigate({ page: 'project', slug: current.slug });
                 }}
-                className="inline-flex items-center gap-1.5 text-white hover:text-[#FFB4A7] font-label text-label-sm transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-white hover:text-[#D8EE5B] font-label text-label-sm transition-colors duration-150 whitespace-nowrap cursor-pointer"
               >
                 <span>Open Case Study</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -177,7 +177,7 @@ export function ShowreelModal({
                     className="h-1.5 bg-white/25 hover:bg-white/40 transition-colors cursor-pointer overflow-hidden"
                   >
                     <div
-                      className="h-full bg-[#C83E2B] transition-all duration-75"
+                      className="h-full bg-[#F52679] transition-all duration-75"
                       style={{ width: `${widthPct}%` }}
                     />
                   </button>

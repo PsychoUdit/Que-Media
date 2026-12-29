@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check } from 'lucide-react';
+import { Reveal } from '../components/Reveal';
 
 interface ContactPageProps {
   preselectedScope?: string;
@@ -25,8 +26,8 @@ const SCOPE_OPTIONS = [
 
 const TIMELINE_OPTIONS = [
   'Immediate (4–6 weeks)',
-  'Q1 2027',
-  'Q2 2027',
+  'Next Quarter',
+  'Always-On Retainer',
   'Exploratory / Flexible',
 ];
 
@@ -71,14 +72,14 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
     }
     setError('');
     const record: SavedBrief = {
-      id: `MNL-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: `QAE-${Math.floor(1000 + Math.random() * 9000)}`,
       name: name.trim(),
       email: email.trim(),
       company: company.trim() || 'Independent',
       timeline,
       scopes: selectedScopes,
       brief: brief.trim(),
-      submittedAt: new Date().toLocaleDateString('en-GB', {
+      submittedAt: new Date().toLocaleDateString('en-IN', {
         day: '2-digit',
         month: 'short',
         year: 'numeric',
@@ -103,42 +104,54 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Studio Info & Dispatch */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-12">
             <div className="flex flex-col gap-5">
-              <span className="font-label text-label-sm text-light-secondary">
-                New Commissions
+              <span
+                className="font-label text-label-sm text-light-secondary animate-hero-rise"
+                style={{ animationDelay: '40ms' }}
+              >
+                New Briefs · Pan-India
               </span>
-              <h1 className="font-display text-display-xl text-light-on-surface text-balance">
-                Let&apos;s frame your next project.
+              <h1
+                className="font-display text-display-xl text-light-on-surface text-balance animate-hero-rise"
+                style={{ animationDelay: '120ms' }}
+              >
+                Let&apos;s build your next campaign.
               </h1>
-              <p className="font-body text-body-lg text-light-on-surface-variant">
-                Share your campaign goals, target timeline, and required deliverables. Our producers respond within one business day.
+              <p
+                className="font-body text-body-lg text-light-on-surface-variant animate-hero-rise"
+                style={{ animationDelay: '200ms' }}
+              >
+                Share your campaign goals, target timeline, and required services. Our team responds within one business day.
               </p>
             </div>
 
-            <div className="flex flex-col gap-6 pt-8 border-t border-light-outline-variant">
+            <Reveal
+              delay={120}
+              className="flex flex-col gap-6 pt-8 border-t-2 border-light-primary/20"
+            >
               <div className="flex flex-col gap-1">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Direct Enquiries
                 </span>
                 <a
-                  href="mailto:studio@qaemedia.example"
+                  href="mailto:hello@qaemedia.in"
                   className="font-title text-title-lg text-light-on-surface hover:text-light-secondary transition-colors duration-150"
                 >
-                  studio@qaemedia.example
+                  hello@qaemedia.in
                 </a>
               </div>
 
               <div className="flex flex-col gap-1">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
-                  Studio Hubs
+                  Network &amp; Hubs
                 </span>
                 <span className="font-body text-body-md text-light-on-surface">
-                  London · Lisbon · Available Worldwide
+                  Mumbai · Delhi NCR · Pan-India
                 </span>
               </div>
 
@@ -164,25 +177,29 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
                     LinkedIn
                   </a>
                   <a
-                    href="https://vimeo.com"
+                    href="https://x.com"
                     target="_blank"
                     rel="noreferrer"
                     className="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-150"
                   >
-                    Vimeo
+                    X (Twitter)
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* Right Column: Enquiry Form */}
-          <div className="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant p-7 md:p-12">
+          <Reveal
+            variant="scale"
+            delay={140}
+            className="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant border-t-4 border-t-[#0B3F63] p-7 md:p-12"
+          >
             {submittedBrief ? (
               <div className="flex flex-col gap-6 animate-fade-in">
                 <div className="inline-flex items-center gap-2 text-light-secondary font-label text-label-sm">
                   <Check className="h-4 w-4" aria-hidden="true" />
-                  <span>Brief received — our producers will reply within 24 hours.</span>
+                  <span>Brief saved locally — summary ready for follow-up.</span>
                 </div>
 
                 <h2 className="font-headline text-headline-lg text-light-on-surface">
@@ -278,7 +295,7 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Alex Rivera"
+                      placeholder="Riya Mehta"
                       className="bg-light-surface-container-lowest border border-light-outline-variant focus:border-light-primary px-4 py-3 font-body text-body-md text-light-on-surface rounded-none outline-none transition-colors duration-150"
                     />
                   </div>
@@ -295,7 +312,7 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="alex@company.com"
+                      placeholder="riya@brand.in"
                       className="bg-light-surface-container-lowest border border-light-outline-variant focus:border-light-primary px-4 py-3 font-body text-body-md text-light-on-surface rounded-none outline-none transition-colors duration-150"
                     />
                   </div>
@@ -314,7 +331,7 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Studio or Brand Name"
+                      placeholder="Brand or Agency Name"
                       className="bg-light-surface-container-lowest border border-light-outline-variant focus:border-light-primary px-4 py-3 font-body text-body-md text-light-on-surface rounded-none outline-none transition-colors duration-150"
                     />
                   </div>
@@ -352,7 +369,7 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
                     rows={4}
                     value={brief}
                     onChange={(e) => setBrief(e.target.value)}
-                    placeholder="Tell us about your creative goals, key deliverables, and reference direction..."
+                    placeholder="Tell us about your launch goals, target audience, creator fit, and key deliverables..."
                     className="bg-light-surface-container-lowest border border-light-outline-variant focus:border-light-primary px-4 py-3 font-body text-body-md text-light-on-surface rounded-none outline-none transition-colors duration-150 resize-y"
                   />
                 </div>
@@ -366,17 +383,17 @@ export function ContactPage({ preselectedScope }: ContactPageProps) {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center bg-light-primary text-light-on-primary hover:bg-light-secondary active:bg-light-primary-container px-8 py-3.5 rounded-none font-label text-label-lg transition-colors duration-150 cursor-pointer"
+                    className="inline-flex items-center justify-center bg-light-primary text-light-on-primary hover:bg-light-secondary active:bg-light-primary-container px-8 py-3.5 rounded-none font-label text-label-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                   >
                     Send Project Brief
                   </button>
                   <span className="font-label text-label-sm text-light-on-surface-variant">
-                    Response within one business day
+                    Saved locally in your browser
                   </span>
                 </div>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

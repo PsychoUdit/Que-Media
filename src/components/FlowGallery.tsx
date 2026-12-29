@@ -567,7 +567,7 @@ export function FlowGallery({
       }
     }
 
-    const bgHex = dark ? [0.075, 0.075, 0.086] : [0.984, 0.973, 0.988]; // #131316 or #FBF8FC
+    const bgHex = dark ? [0.024, 0.157, 0.251] : [0.973, 0.976, 0.984]; // #062840 or #F8F9FB
     const placeholderFill = dark ? '#1F1F22' : '#EAE7EB';
     const tileBorder = dark ? 'rgba(255,255,255,0.08)' : 'rgba(27,27,30,0.12)';
 
@@ -605,7 +605,7 @@ export function FlowGallery({
       // Draw crisp drifting wall onto offscreen 2D canvas
       ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx2d.clearRect(0, 0, w, h);
-      ctx2d.fillStyle = dark ? '#131316' : '#FBF8FC';
+      ctx2d.fillStyle = dark ? '#062840' : '#F8F9FB';
       ctx2d.fillRect(0, 0, w, h);
 
       const tiles = computeTiles(w, h, scrollRef.current);

@@ -29,7 +29,7 @@ export function Footer({ onNavigate }: FooterProps) {
             />
           </button>
           <span className="font-label text-label-sm text-light-on-surface-variant">
-            London · Lisbon · Worldwide
+            Mumbai · Delhi NCR · Pan-India
           </span>
         </div>
 

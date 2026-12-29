@@ -5,6 +5,7 @@ import {
   type RoutePath,
 } from '../data/studio';
 import { FlowGallery, type FlowGalleryItem } from '../components/FlowGallery';
+import { Reveal } from '../components/Reveal';
 
 interface WorkPageProps {
   onNavigate: (next: RoutePath) => void;
@@ -26,15 +27,15 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
     projectTiles.push(
       {
         src: STUDIO_IMAGES.heroShowreel,
-        title: 'Camera Unit',
-        subtitle: 'Showreel · Behind the Frame',
+        title: 'The Content Lab',
+        subtitle: 'QAE Media · Production Unit',
         positionY: 0.42,
         target: { page: 'project', slug: 'solstice' },
       },
       {
         src: STUDIO_IMAGES.aboutTeam,
-        title: 'Studio Table',
-        subtitle: 'QAE Media · London',
+        title: 'Strategy Table',
+        subtitle: 'QAE Media · India',
         positionY: 0.4,
         target: { page: 'about' },
       }
@@ -44,21 +45,30 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
   }, []);
 
   return (
-    <div className="animate-fade-in">
+    <div>
       {/* Page Header */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 pt-14 md:pt-16 pb-10 border-b border-light-outline-variant">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 flex flex-col gap-4">
-            <span className="font-label text-label-sm text-light-secondary">
+            <span
+              className="font-label text-label-sm text-light-secondary animate-hero-rise"
+              style={{ animationDelay: '40ms' }}
+            >
               Archive · Conceptual Studies
             </span>
-            <h1 className="font-display text-display-xl text-light-on-surface text-balance">
-              Selected works across film, stills, and identity.
+            <h1
+              className="font-display text-display-xl text-light-on-surface text-balance animate-hero-rise"
+              style={{ animationDelay: '120ms' }}
+            >
+              Creator-led campaigns built for depth and reach.
             </h1>
           </div>
-          <div className="lg:col-span-4 flex flex-col lg:items-end">
+          <div
+            className="lg:col-span-4 flex flex-col lg:items-end animate-hero-rise"
+            style={{ animationDelay: '200ms' }}
+          >
             <p className="font-body text-body-md text-light-on-surface-variant lg:text-right max-w-sm">
-              A curated index of commercial direction, architectural photography, and brand systems.
+              A drifting index spanning influencer partnerships, social amplification, The Content Lab, and talent IP across India.
             </p>
           </div>
         </div>
@@ -66,16 +76,16 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
 
       {/* Interactive Drifting Flow Gallery Wall */}
       <section className="w-full bg-light-surface">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 pt-8 pb-3 flex flex-wrap items-center justify-between gap-2">
+        <Reveal className="max-w-7xl mx-auto px-6 md:px-12 pt-8 pb-3 flex flex-wrap items-center justify-between gap-2">
           <span className="font-label text-label-sm text-light-secondary">
             Motion Archive
           </span>
           <span className="font-label text-label-sm text-light-on-surface-variant">
             Move across to ripple · Pause on a frame to lift into focus
           </span>
-        </div>
+        </Reveal>
 
-        <div className="relative w-full h-[540px] md:h-[680px]">
+        <Reveal variant="scale" delay={80} className="relative w-full h-[540px] md:h-[680px]">
           <FlowGallery
             items={galleryItems}
             tileWidth={240}
@@ -96,7 +106,7 @@ export function WorkPage({ onNavigate }: WorkPageProps) {
               if (target) onNavigate(target);
             }}
           />
-        </div>
+        </Reveal>
       </section>
     </div>
   );
